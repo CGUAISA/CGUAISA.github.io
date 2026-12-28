@@ -834,8 +834,7 @@ summary:focus-visible {
   background: var(--accent);
 }
 
-.about-section,
-.team-section {
+.about-section {
   background: var(--surface);
 }
 
@@ -1192,18 +1191,6 @@ summary:focus-visible {
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);
-}
-
-.team-page-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 24px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--text);
-  color: var(--accent-text);
-  font-size: 13px;
-  font-weight: 900;
 }
 
 .team-page-hero {

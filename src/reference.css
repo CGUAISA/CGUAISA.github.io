@@ -28,8 +28,7 @@
 }
 
 .reference-design .section-heading,
-.reference-design .resources-copy,
-.reference-design .team-overview > div:first-child {
+.reference-design .resources-copy {
   max-width: 850px;
   margin-inline: auto;
   text-align: center;
@@ -42,7 +41,6 @@
 .reference-design .section-heading h2,
 .reference-design .resources-copy h2,
 .reference-design .team-grid h2,
-.reference-design .team-overview h2,
 .reference-design .team-directory-heading h2,
 .reference-design .contact-grid h2,
 .reference-design .team-page-contact h2 {
@@ -110,7 +108,6 @@
 
 .reference-design .header-cta svg,
 .reference-design .button svg,
-.reference-design .team-page-link svg,
 .reference-design .quick-panel nav a svg {
   transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -286,8 +283,7 @@
   border-radius: 6px;
 }
 
-.reference-design .about-section,
-.reference-design .team-section {
+.reference-design .about-section {
   background: var(--page);
 }
 
@@ -628,75 +624,13 @@
   width: 88%;
 }
 
-.reference-design .team-grid,
-.reference-design .team-overview {
+.reference-design .team-grid {
   display: block;
   text-align: center;
 }
 
 .reference-design .team-grid h2 {
   max-width: none;
-}
-
-.reference-design .team-overview-table-wrapper {
-  max-width: 1000px;
-  margin: 50px auto 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface-raised);
-}
-
-.reference-design .team-overview-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.reference-design .team-overview-table th,
-.reference-design .team-overview-table td {
-  padding: 23px 32px;
-  font-size: 17px;
-  line-height: 1.8;
-  letter-spacing: 0.04em;
-}
-
-.reference-design .team-overview-table thead {
-  background: var(--surface);
-  color: var(--muted);
-}
-
-.reference-design .team-overview-table thead th {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.reference-design .team-overview-table tbody tr {
-  border-top: 1px solid var(--line);
-  transition: background-color 220ms ease;
-}
-
-.reference-design .team-group-name {
-  width: 29%;
-  font-weight: 600;
-}
-
-.reference-design .team-group-roles {
-  color: var(--text-soft);
-  font-weight: 400;
-}
-
-.reference-design .team-group-roles span {
-  display: inline-block;
-  margin: 3px 24px 3px 0;
-}
-
-.reference-design .team-page-link {
-  margin-top: 30px;
-  border-bottom-color: var(--line);
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
 }
 
 .reference-design .contact-section {
@@ -860,8 +794,7 @@ html.motion-ready .reference-design [data-reveal]:focus-within {
   }
 
   .reference-design .header-cta:hover svg { translate: 2px -2px; }
-  .reference-design .button:hover svg,
-  .reference-design .team-page-link:hover svg { translate: 4px 0; }
+  .reference-design .button:hover svg { translate: 4px 0; }
   .reference-design .quick-panel nav a:hover svg { translate: 2px -2px; }
 
   .reference-design .notice-row:hover {
@@ -880,10 +813,6 @@ html.motion-ready .reference-design [data-reveal]:focus-within {
   .reference-design .resource-tab:hover {
     background: color-mix(in srgb, var(--accent) 4%, transparent);
     color: var(--accent-text);
-  }
-
-  .reference-design .team-overview-table tbody tr:hover {
-    background: var(--surface);
   }
 }
 
@@ -943,7 +872,6 @@ html.motion-ready .reference-design [data-reveal]:focus-within {
   .reference-design .section-heading h2,
   .reference-design .resources-copy h2,
   .reference-design .team-grid h2,
-  .reference-design .team-overview h2,
   .reference-design .team-directory-heading h2,
   .reference-design .contact-grid h2,
   .reference-design .team-page-contact h2 {
@@ -980,11 +908,6 @@ html.motion-ready .reference-design [data-reveal]:focus-within {
   .reference-design .resource-panel-illustration { width: 100px; min-height: 130px; padding: 20px; gap: 20px; }
   .reference-design .resource-panel-icon { width: 35px; height: 35px; }
   .reference-design .resource-panel-status { font-size: 15px; }
-  .reference-design .team-overview-table-wrapper { margin-top: 36px; }
-  .reference-design .team-overview-table th,
-  .reference-design .team-overview-table td { padding: 20px 16px; font-size: 15px; letter-spacing: 0.02em; }
-  .reference-design .team-group-name { width: 34%; }
-  .reference-design .team-group-roles span { margin-right: 14px; }
   .reference-design .contact-section { padding-block: 64px; }
   .reference-design .contact-grid { gap: 32px; }
   .reference-design .contact-action { width: 100%; min-width: 0; padding: 20px; }

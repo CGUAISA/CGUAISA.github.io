@@ -189,6 +189,9 @@ export function NewsTabs({ notices }: NewsTabsProps) {
         aria-labelledby={activeTabId}
       >
         <div className="notice-list news-notice-list">
+          {activeFilter === 'association' && notices.length === 0 && (
+            <p className="news-empty" role="status">目前沒有系學會公告。</p>
+          )}
           {showAssociation && notices.map((notice) => (
             <AssociationNoticeRow key={`${notice.category}-${notice.href}-${notice.title}`} notice={notice} />
           ))}

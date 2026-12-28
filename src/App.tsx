@@ -2,16 +2,13 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Camera,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   Mail,
-  MessageCircle,
   Moon,
   Sun,
-  Users,
 } from 'lucide-react';
 import ResourceTabs from './components/ResourceTabs';
 import CoursesPage from './components/CoursesPage';
@@ -45,42 +42,6 @@ function activityNotice(activity: Activity, now: Date) {
   };
 }
 
-const notices = [
-  {
-    marker: '常駐',
-    category: '新生專區',
-    title: '新生入門與學習路線',
-    href: '/freshman/',
-  },
-  {
-    marker: '徵集中',
-    category: '學生回饋',
-    title: '有什麼事希望系學會協助？',
-    href: '/#contact',
-  },
-];
-
-const workItems = [
-  {
-    title: '活動與交流',
-    icon: Users,
-    href: '#events',
-    linkLabel: '近期活動',
-  },
-  {
-    title: '資訊與資源',
-    icon: BookOpen,
-    href: '#resources',
-    linkLabel: '學生資源',
-  },
-  {
-    title: '意見與溝通',
-    icon: MessageCircle,
-    href: '#contact',
-    linkLabel: '聯絡我們',
-  },
-];
-
 const leadershipRoles = [
   { role: '會長', group: '核心協調' },
   { role: '副會長', group: '核心協調' },
@@ -96,8 +57,6 @@ const leadershipRoles = [
   { role: '器材長', group: '行政與資源' },
   { role: '會議代表', group: '學生代表' },
 ];
-
-const leadershipGroups = [...new Set(leadershipRoles.map((item) => item.group))];
 
 function closeContainingMenu(event: MouseEvent<HTMLAnchorElement>) {
   event.currentTarget.closest('details')?.removeAttribute('open');
@@ -126,20 +85,6 @@ function DesktopMenu({ label, children }: { label: string; children: ReactNode }
       </summary>
       <div className="desktop-menu-panel">{children}</div>
     </details>
-  );
-}
-
-function AssociationWorkCard({ item }: { item: (typeof workItems)[number] }) {
-  const Icon = item.icon;
-
-  return (
-    <a className="association-work-card" href={item.href} data-reveal="up">
-      <span className="association-work-icon" aria-hidden="true"><Icon size={28} strokeWidth={1.7} /></span>
-      <div className="association-work-copy">
-        <h3>{item.title}</h3>
-        <span className="association-work-link">{item.linkLabel}<ArrowRight size={18} aria-hidden="true" /></span>
-      </div>
-    </a>
   );
 }
 
@@ -178,6 +123,7 @@ function TeamPage() {
               <article className="leadership-card" key={item.role} data-reveal="up" data-reveal-delay={String((index % 3) * 100)}>
                 <div>
                   <h3>{item.role}</h3>
+                  <p>{item.group}</p>
                 </div>
                 <small>成員資料待補</small>
               </article>
@@ -206,10 +152,7 @@ export default function Home() {
   const now = useActivityClock();
   useScrollReveal();
 
-  const homeNotices = [
-    ...currentAnnouncements(now).map((item) => activityNotice(item, now)),
-    ...notices,
-  ];
+  const homeNotices = currentAnnouncements(now).map((item) => activityNotice(item, now));
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -410,18 +353,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="section about-section association-work-section" aria-labelledby="association-work-title">
-          <div className="container">
-            <div className="section-heading association-work-header" data-reveal="up">
-              <h2 id="association-work-title">系學會工作</h2>
-            </div>
-
-            <div className="association-work-grid">
-              {workItems.map((item) => <AssociationWorkCard key={item.title} item={item} />)}
-            </div>
-          </div>
-        </section>
-
         <section id="resources" className="section resources-section">
           <div className="container resources-grid">
             <div className="resources-copy" data-reveal="up">
@@ -433,32 +364,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="team" className="section team-section">
-          <div className="container team-overview">
-            <div className="section-heading centered-heading" data-reveal="up">
-              <h2>幹部團隊</h2>
+        <section id="about" className="section about-section" aria-labelledby="about-title">
+          <div id="team" className="container association-intro" data-reveal="up">
+            <div className="section-heading">
+              <h2 id="about-title">關於系學會</h2>
+              <p>我們籌辦活動、整理選課資訊，<span>也協助同學向系上反映意見。</span></p>
             </div>
-            <div className="team-overview-table-wrapper" data-reveal="fade">
-              <table className="team-overview-table">
-                <caption className="sr-only">系學會幹部職務一覽</caption>
-                <thead>
-                  <tr><th scope="col">職務群組</th><th scope="col">職位</th></tr>
-                </thead>
-                <tbody>
-                  {leadershipGroups.map((group) => (
-                    <tr key={group}>
-                      <th scope="row" className="team-group-name">{group}</th>
-                      <td className="team-group-roles">
-                        {leadershipRoles.filter((item) => item.group === group).map((item) => <span key={item.role}>{item.role}</span>)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <a className="team-page-link" href="/team/">
+            <a className="button button-primary" href="/team/">
               查看幹部團隊
-              <ArrowRight size={17} aria-hidden="true" />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
         </section>
@@ -484,37 +398,39 @@ export default function Home() {
         </section>
       </main>}
 
-      <footer id="footer" className="site-footer">
+      <footer id="footer" className={isSubpage ? 'site-footer' : 'site-footer home-footer'}>
         <div className="container">
           <div className="footer-columns">
-            <section className="footer-column footer-about" aria-labelledby="footer-about-title">
-              <h2 id="footer-about-title">系學會</h2>
+            <div className="footer-column footer-about">
+              {isSubpage && <h2>系學會</h2>}
               <a className="footer-brand" href={isSubpage ? '/' : '#top'} aria-label="CGU AISA 首頁">
                 <Brand />
               </a>
-              <p className="footer-school">長庚大學</p>
-            </section>
+              {isSubpage && <p className="footer-school">長庚大學</p>}
+            </div>
 
-            <section className="footer-column" aria-labelledby="footer-contact-title">
-              <h2 id="footer-contact-title">聯絡方式</h2>
-              <ul className="footer-contact-list">
-                <li>
-                  <a className="footer-contact-channel" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram：${contact.instagramHandle}（開啟新分頁）`}>
-                    <Camera size={18} aria-hidden="true" />
-                    <span className="footer-contact-copy"><strong>Instagram</strong><small>{contact.instagramHandle}</small></span>
-                  </a>
-                </li>
-                <li>
-                  <a className="footer-contact-channel" href={`mailto:${contact.email}`} aria-label={`寄信到系學會信箱：${contact.email}`}>
-                    <Mail size={18} aria-hidden="true" />
-                    <span className="footer-contact-copy"><strong>系學會信箱</strong><small>{contact.email}</small></span>
-                  </a>
-                </li>
-              </ul>
-            </section>
+            {isSubpage && (
+              <section className="footer-column" aria-labelledby="footer-contact-title">
+                <h2 id="footer-contact-title">聯絡方式</h2>
+                <ul className="footer-contact-list">
+                  <li>
+                    <a className="footer-contact-channel" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram：${contact.instagramHandle}（開啟新分頁）`}>
+                      <Camera size={18} aria-hidden="true" />
+                      <span className="footer-contact-copy"><strong>Instagram</strong><small>{contact.instagramHandle}</small></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a className="footer-contact-channel" href={`mailto:${contact.email}`} aria-label={`寄信到系學會信箱：${contact.email}`}>
+                      <Mail size={18} aria-hidden="true" />
+                      <span className="footer-contact-copy"><strong>系學會信箱</strong><small>{contact.email}</small></span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            )}
 
             <nav className="footer-column" aria-labelledby="footer-resources-title">
-              <h2 id="footer-resources-title">學生資源</h2>
+              <h2 id="footer-resources-title" hidden={!isSubpage}>學生資源</h2>
               <ul className="footer-links">
                 <li><a href="/freshman/" aria-current={isFreshmanPage ? 'page' : undefined}>新生入門</a></li>
                 <li><a href="/courses/" aria-current={isCoursesPage ? 'page' : undefined}>課程與選課</a></li>
@@ -524,9 +440,9 @@ export default function Home() {
             </nav>
 
             <nav className="footer-column" aria-labelledby="footer-links-title">
-              <h2 id="footer-links-title">快速連結</h2>
+              <h2 id="footer-links-title" hidden={!isSubpage}>快速連結</h2>
               <ul className="footer-links">
-                <li><a href="/">首頁</a></li>
+                {isSubpage && <li><a href="/">首頁</a></li>}
                 <li><a href="/team/" aria-current={isTeamPage ? 'page' : undefined}>幹部團隊</a></li>
                 <li>
                   <a href="https://www.cgu.edu.tw/ai" target="_blank" rel="noreferrer" aria-label="學系官網（開啟新分頁）">

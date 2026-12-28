@@ -95,6 +95,14 @@
   border-top-color: var(--line);
 }
 
+.news-empty {
+  margin: 0;
+  padding: 36px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
 .news-notice-row {
   min-height: 118px;
   padding-block: 31px;
