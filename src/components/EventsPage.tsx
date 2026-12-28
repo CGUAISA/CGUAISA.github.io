@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, ChevronLeft } from 'lucide-react';
 import {
-  activities, activityDirectory, activityStatus, isArchived, registrationDeadlinePassed,
+  activityById, activityDirectory, activityStatus, isArchived, registrationDeadlinePassed,
   type Activity,
 } from '../data/events';
 import { ActivityRow } from './ActivityRow';
@@ -20,7 +20,13 @@ function ActivityDetail({ activity, now }: { activity: Activity; now: Date }) {
             <h2 id="ai-news-title">{activity.title}</h2>
             <p className="ai-news-subtitle">{activity.subtitle}</p>
           </div>
-          {closed ? (
+          {archived && activity.sourceUrl ? (
+            <a className="button button-primary trip-signup" href={activity.sourceUrl} target="_blank" rel="noopener noreferrer">
+              系網原公告
+              <ArrowUpRight size={19} aria-hidden="true" />
+              <span className="sr-only">（開啟新分頁）</span>
+            </a>
+          ) : closed ? (
             <button className="button trip-signup registration-closed" type="button" disabled>
               表單已關閉
             </button>
@@ -70,7 +76,7 @@ function ActivityDetail({ activity, now }: { activity: Activity; now: Date }) {
         </dl>
 
         <CalendarLinks activity={activity} />
-        <p className="ai-news-audience">{activity.audienceNote}</p>
+        {!archived && activity.audienceNote && <p className="ai-news-audience">{activity.audienceNote}</p>}
         <p className="ai-news-capacity">{closed ? '表單已關閉，目前不再接受報名。' : activity.capacityNote}</p>
       </article>
     );
@@ -339,7 +345,7 @@ function ActivityDetail({ activity, now }: { activity: Activity; now: Date }) {
 // Retain the original shareable /events/#id links, including the old survey.
 export default function EventsPage({ now }: { now: Date }) {
   const [hash, setHash] = useState(() => window.location.hash.slice(1));
-  const selected = activities.find((item) => item.id === hash);
+  const selected = activityById(hash);
   const { upcoming, archive } = activityDirectory(now);
   const fromArchive = selected && isArchived(selected, now);
 
@@ -354,7 +360,11 @@ export default function EventsPage({ now }: { now: Date }) {
 
   useEffect(() => {
     if (!selected && hash !== 'archive' && hash !== 'upcoming') return;
-    const target = document.getElementById(hash);
+    const targetId = selected?.id ?? hash;
+    if (targetId !== hash) {
+      window.history.replaceState(window.history.state, '', `#${targetId}`);
+    }
+    const target = document.getElementById(targetId);
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [hash, selected]);

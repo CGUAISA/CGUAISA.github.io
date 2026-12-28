@@ -10,7 +10,11 @@ function eventCalendars(): Plugin {
   const files = new Map<string, string>();
   for (const activity of [...activities, ...academicDates]) {
     const draft = buildCalendarExport(activity);
-    if (draft) files.set(`calendar/${draft.filename}`, draft.ics);
+    if (!draft) continue;
+    files.set(`calendar/${draft.filename}`, draft.ics);
+    if ('previousId' in activity && activity.previousId) {
+      files.set(`calendar/${activity.previousId}.ics`, draft.ics);
+    }
   }
   return {
     name: 'event-calendars',

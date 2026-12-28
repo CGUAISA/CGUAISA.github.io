@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { academicDates } from '../src/data/academicDates.ts';
+import { departmentNews } from '../src/data/departmentNews.ts';
 import {
   activities,
+  activityById,
   activityHref,
   activitiesInMonth,
   activitiesOnDate,
@@ -14,6 +16,7 @@ import {
   nextActivityUpdate,
   taipeiDateKey,
   aiNewsEvent,
+  aiNewsFirstEvent,
   aiNewsHref,
   gatheringEvent,
   gatheringHref,
@@ -28,6 +31,17 @@ const isDateKey = (value) => typeof value === 'string'
   && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+const newsIds = new Set();
+for (const [index, item] of departmentNews.entries()) {
+  const link = new URL(item.href);
+  assert.equal(link.origin, 'https://www.cgu.edu.tw');
+  assert.match(link.pathname, /^\/ai\/Subject\/Detail\/\d+$/);
+  assert(!newsIds.has(link.pathname), `Duplicate department article: ${link.pathname}`);
+  newsIds.add(link.pathname);
+  assert(item.title.trim() && isDateKey(item.publishedOn), 'News must have a title and publication date');
+  if (index) assert(departmentNews[index - 1].publishedOn >= item.publishedOn, 'List the newest articles first');
+}
 
 for (const activity of activities) {
   assert(activity.id && !ids.has(activity.id), 'Missing or duplicate activity id');
@@ -47,9 +61,10 @@ for (const activity of activities) {
     assert(['open', 'closed'].includes(activity.registrationStatus), 'Invalid AI News registration status');
     assert(/^\d{2}:\d{2}$/.test(activity.startTime) && /^\d{2}:\d{2}$/.test(activity.endTime), 'Invalid AI News time');
     assert(activity.startTime < activity.endTime, 'AI News must end after it starts');
-    for (const key of ['subtitle', 'weekdayLabel', 'speaker', 'venue', 'feeLabel', 'mealNote', 'capacityNote', 'introduction', 'audienceNote']) {
+    for (const key of ['subtitle', 'weekdayLabel', 'speaker', 'venue', 'feeLabel', 'mealNote', 'capacityNote', 'introduction']) {
       assert(typeof activity[key] === 'string' && activity[key].trim(), `Missing AI News ${key}`);
     }
+    if (activity.audienceNote !== undefined) assert(activity.audienceNote.trim());
     continue;
   }
 
@@ -102,16 +117,31 @@ for (const activity of activities) {
   }
 }
 
-assert.equal(activities.length, 4, 'Reviewed activity count changed');
-assert.deepEqual(activities, [aiNewsEvent, gatheringRegistrationEvent, gatheringEvent, tripEvent]);
-assert.equal(aiNewsHref, '/events/#ai-news-2-115-1');
+assert.deepEqual(activities, [aiNewsEvent, gatheringRegistrationEvent, gatheringEvent, tripEvent, aiNewsFirstEvent]);
+assert.equal(activityById('ai-news-1-115-1'), aiNewsFirstEvent);
+assert.equal(aiNewsFirstEvent.title, 'AI News（1）');
+assert.equal(aiNewsFirstEvent.subtitle, '機器人運動會 × AI 最新發展趨勢');
+assert.equal(aiNewsFirstEvent.sourceUrl, 'https://www.cgu.edu.tw/ai/Subject/Detail/84158?nodeId=14743');
+assert.equal(aiNewsFirstEvent.speaker, '楊智淵助理教授');
+assert.equal(aiNewsFirstEvent.venue, '管理學院 10 樓公共空間');
+assert.equal(aiNewsFirstEvent.registrationStatus, 'closed');
+assert.equal(aiNewsFirstEvent.dateLabel, '9/18（五）12:10–13:00');
+assert.equal(activityStatus(aiNewsFirstEvent, new Date('2026-09-18T13:00:00+08:00')), '已結束');
+assert.deepEqual(activitiesOnDate('2026-09-14'), [], 'The announcement date is not the event date');
+assert.deepEqual(activitiesOnDate('2026-09-18'), [aiNewsFirstEvent]);
+assert.deepEqual(activitiesInMonth(2026, 8), [aiNewsFirstEvent]);
+assert.equal(aiNewsHref, '/events/#ai-news-3-115-1');
+assert.equal(activityById('ai-news-3-115-1'), aiNewsEvent);
+assert.equal(activityById('ai-news-2-115-1'), aiNewsEvent, 'Previously shared links should open the corrected lecture');
+assert(!ids.has('ai-news-2-115-1'), 'The old number must not create a second activity');
 assert.deepEqual(aiNewsEvent, {
   kind: 'ai-news',
   registrationStatus: 'closed',
-  id: 'ai-news-2-115-1',
+  id: 'ai-news-3-115-1',
+  previousId: 'ai-news-2-115-1',
   status: 'scheduled',
   term: '115-1',
-  title: 'AI News（2）',
+  title: 'AI News（3）',
   subtitle: '掌握 AI 最新趨勢',
   startDate: '2026-11-16',
   endDate: '2026-11-16',
@@ -127,7 +157,7 @@ assert.deepEqual(aiNewsEvent, {
   introduction: '邀請蔡承恩講師，輕鬆聊聊近期 AI 領域值得關注的新消息、新技術與未來趨勢，從技術突破到產業應用，一起了解 AI 的新發展。',
   audienceNote: '無論是否具備 AI 專業背景，都歡迎一起交流。',
   formUrl: 'https://forms.gle/hf5iPghEAsf4KPEz6',
-  verifiedOn: '2026-11-16',
+  verifiedOn: '2026-12-29',
 }, 'AI News must match the supplied announcement and registration status update');
 assert.equal(new Date(`${aiNewsEvent.startDate}T00:00:00Z`).getUTCDay(), 1, 'AI News 11/16 must be Monday');
 for (const key of ['deadlineLabel', 'registrationClosesAt', 'capacity', 'capacityCount', 'address']) {
@@ -283,7 +313,7 @@ assert(isArchived(gatheringRegistrationEvent, dinnerEnd));
 assert.deepEqual(currentAnnouncements(dinnerEnd), [tripEvent]);
 assert.deepEqual(currentAnnouncements(december), []);
 assert.deepEqual(activityDirectory(december).upcoming, []);
-assert.deepEqual(activityDirectory(december).archive, [tripEvent, gatheringRegistrationEvent, gatheringEvent, aiNewsEvent]);
+assert.deepEqual(activityDirectory(december).archive, [tripEvent, gatheringRegistrationEvent, gatheringEvent, aiNewsEvent, aiNewsFirstEvent]);
 assert.equal(nextActivityUpdate(december), Date.parse('2026-12-15T16:00:00Z'));
 assert.equal(nextActivityUpdate(new Date('2026-11-06T23:59:59+08:00')), Date.parse(gatheringRegistrationEvent.registrationClosesAt));
 
@@ -323,10 +353,11 @@ try {
 const all = calendarItems(academicDates, 'all');
 const academic = calendarItems(academicDates, 'academic');
 const association = calendarItems(academicDates, 'association');
-assert.deepEqual(association, [aiNewsEvent, gatheringRegistrationEvent]);
+assert.deepEqual(association, [aiNewsEvent, gatheringRegistrationEvent, aiNewsFirstEvent]);
 assert.deepEqual(academic, academicDates);
 assert.equal(new Set(all.map(({ id }) => id)).size, association.length + academic.length);
-assert.deepEqual(activitiesInMonth(2026, 10, all), association);
+assert.deepEqual(activitiesInMonth(2026, 8, all), [aiNewsFirstEvent]);
+assert.deepEqual(activitiesInMonth(2026, 10, all), [aiNewsEvent, gatheringRegistrationEvent]);
 assert.deepEqual(activitiesInMonth(2026, 10, academic), []);
 assert.deepEqual(activitiesInMonth(2027, 1, association), []);
 const february = activitiesInMonth(2027, 1, all);

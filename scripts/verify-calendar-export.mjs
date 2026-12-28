@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { buildCalendarExport } from '../src/data/calendarExport.ts';
-import { aiNewsEvent, gatheringEvent, gatheringRegistrationEvent, tripEvent } from '../src/data/events.ts';
+import { aiNewsEvent, aiNewsFirstEvent, gatheringEvent, gatheringRegistrationEvent, tripEvent } from '../src/data/events.ts';
 import { academicDates } from '../src/data/academicDates.ts';
 
 function parseExport(activity) {
@@ -34,8 +34,17 @@ function parseExport(activity) {
 
 // These source activities are already in the past and registration has closed.
 // They still export as historical records; the helper never checks today's date.
+const firstLecture = parseExport(aiNewsFirstEvent);
+assert.equal(firstLecture.filename, 'ai-news-1-115-1.ics');
+assert.equal(firstLecture.google.searchParams.get('dates'), '20260918T041000Z/20260918T050000Z');
+assert(firstLecture.lines.includes('SUMMARY:AI News（1）'));
+assert(firstLecture.lines.includes('UID:ai-news-1-115-1@cguaisa.github.io'));
+assert(firstLecture.lines.includes('URL:https://cguaisa.github.io/events/#ai-news-1-115-1'));
+
 const ai = parseExport(aiNewsEvent);
-assert.equal(ai.filename, 'ai-news-2-115-1.ics');
+assert.equal(ai.filename, 'ai-news-3-115-1.ics');
+assert(ai.lines.includes('UID:ai-news-2-115-1@cguaisa.github.io'), 'The original calendar UID should remain stable');
+assert(ai.lines.includes('URL:https://cguaisa.github.io/events/#ai-news-3-115-1'));
 assert.equal(ai.google.searchParams.get('dates'), '20261116T041000Z/20261116T050000Z');
 assert.equal(ai.google.searchParams.get('location'), aiNewsEvent.venue);
 assert(ai.lines.includes('DTSTART:20261116T041000Z'));

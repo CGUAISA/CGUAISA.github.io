@@ -140,13 +140,15 @@ export function buildCalendarExport(activity: Activity | AcademicDate): Calendar
     details,
   }).toString();
 
+  // Keep the original UID so imported calendars can recognize a renumbered lecture.
+  const calendarId = activity.kind === 'academic' ? activity.id : activity.previousId ?? activity.id;
   const properties = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//CGU AISA//Activity Calendar//ZH-TW',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${escapeText(`${encodeURIComponent(activity.id)}@cguaisa.github.io`)}`,
+    `UID:${escapeText(`${encodeURIComponent(calendarId)}@cguaisa.github.io`)}`,
     // No METHOD is emitted: DTSTAMP represents the source's last verified date.
     // Midnight Taipei is a deterministic date-only revision marker, not event time.
     `DTSTAMP:${taipeiTime(activity.verifiedOn, '00:00')}`,

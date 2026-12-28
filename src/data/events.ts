@@ -2,6 +2,7 @@ import type { AcademicDate } from './academicDates';
 
 type BaseActivity = {
   id: string;
+  previousId?: string;
   status: 'scheduled' | 'cancelled';
   term: string;
   title: string;
@@ -76,7 +77,8 @@ export type AiNewsActivity = BaseActivity & {
   mealNote: string;
   capacityNote: string;
   introduction: string;
-  audienceNote: string;
+  audienceNote?: string;
+  sourceUrl?: string;
 };
 
 export type Activity = TripActivity | GatheringActivity | GatheringRegistrationActivity | AiNewsActivity;
@@ -206,15 +208,42 @@ export const gatheringRegistrationEvent: GatheringRegistrationActivity = {
   verifiedOn: '2026-10-30',
 };
 
+// 系網於 9/14 發布公告，講座日期為 9/18。
+export const aiNewsFirstEvent: AiNewsActivity = {
+  kind: 'ai-news',
+  registrationStatus: 'closed',
+  id: 'ai-news-1-115-1',
+  status: 'scheduled',
+  term: '115-1',
+  title: 'AI News（1）',
+  subtitle: '機器人運動會 × AI 最新發展趨勢',
+  startDate: '2026-09-18',
+  endDate: '2026-09-18',
+  dateLabel: '9/18（五）12:10–13:00',
+  weekdayLabel: '五',
+  startTime: '12:10',
+  endTime: '13:00',
+  speaker: '楊智淵助理教授',
+  venue: '管理學院 10 樓公共空間',
+  feeLabel: '免費',
+  mealNote: '現場提供小點心',
+  capacityNote: '名額有限，額滿為止。',
+  introduction: '智慧運算學院楊智淵助理教授從機器人運動會談 AI 的發展趨勢。',
+  sourceUrl: 'https://www.cgu.edu.tw/ai/Subject/Detail/84158?nodeId=14743',
+  formUrl: 'https://forms.gle/grx4rRBqdx78eQtZ6',
+  verifiedOn: '2026-12-29',
+};
+
 // 依 2026/11/14 系學會提供的公告整理，未另提供固定報名截止日或名額數。
-// 2026/11/16 系學會確認表單已關閉；活動本身未取消。
+// 系學會更正 11/16 場次為 AI News（3），沿用原本已關閉的表單。
 export const aiNewsEvent: AiNewsActivity = {
   kind: 'ai-news',
   registrationStatus: 'closed',
-  id: 'ai-news-2-115-1',
+  id: 'ai-news-3-115-1',
+  previousId: 'ai-news-2-115-1',
   status: 'scheduled',
   term: '115-1',
-  title: 'AI News（2）',
+  title: 'AI News（3）',
   subtitle: '掌握 AI 最新趨勢',
   startDate: '2026-11-16',
   endDate: '2026-11-16',
@@ -230,14 +259,18 @@ export const aiNewsEvent: AiNewsActivity = {
   introduction: '邀請蔡承恩講師，輕鬆聊聊近期 AI 領域值得關注的新消息、新技術與未來趨勢，從技術突破到產業應用，一起了解 AI 的新發展。',
   audienceNote: '無論是否具備 AI 專業背景，都歡迎一起交流。',
   formUrl: 'https://forms.gle/hf5iPghEAsf4KPEz6',
-  verifiedOn: '2026-11-16',
+  verifiedOn: '2026-12-29',
 };
 
-export const activities: Activity[] = [aiNewsEvent, gatheringRegistrationEvent, gatheringEvent, tripEvent];
-export const aiNewsHref = '/events/#ai-news-2-115-1';
+export const activities: Activity[] = [aiNewsEvent, gatheringRegistrationEvent, gatheringEvent, tripEvent, aiNewsFirstEvent];
+export const aiNewsHref = `/events/#${aiNewsEvent.id}`;
 export const activityHref = '/events/#trip-115-1';
 export const gatheringHref = '/events/#gathering-115-1';
 export const gatheringRegistrationHref = '/events/#gathering-registration-115-1';
+
+export function activityById(id: string) {
+  return activities.find((item) => item.id === id || item.previousId === id);
+}
 
 function isDateKey(dateKey: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
