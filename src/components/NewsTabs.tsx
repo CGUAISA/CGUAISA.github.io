@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { departmentNews, departmentNewsSource, type DepartmentNewsItem } from '../data/departmentNews';
 
 export type HomeNotice = Readonly<{
@@ -15,6 +15,10 @@ type NewsTabsProps = {
 };
 
 type NewsFilter = 'all' | 'association' | 'department';
+
+const previewCount = 3;
+const latestNews = departmentNews.slice(0, previewCount);
+const earlierNews = departmentNews.slice(previewCount);
 
 const filters: readonly { id: NewsFilter; label: string }[] = [
   { id: 'all', label: '全部' },
@@ -79,6 +83,44 @@ function DepartmentNewsRow({ item }: { item: DepartmentNewsItem }) {
   );
 }
 
+function MoreDepartmentNews() {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const listRef = useRef<HTMLDivElement>(null);
+  const Chevron = expanded ? ChevronUp : ChevronDown;
+
+  const toggle = (button: HTMLButtonElement) => {
+    setExpanded(!expanded);
+    // The new links appear before the button. Keep the next keyboard action in the list.
+    requestAnimationFrame(() => {
+      const target = expanded ? button : listRef.current?.querySelector('a');
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+  };
+
+  return (
+    <>
+      <div id={listId} ref={listRef} hidden={!expanded}>
+        {expanded && earlierNews.map((item) => <DepartmentNewsRow key={item.href} item={item} />)}
+      </div>
+      <button
+        type="button"
+        className="news-more"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        onClick={(event) => toggle(event.currentTarget)}
+      >
+        <span>
+          {expanded ? '收合' : '查看更多'}<span className="sr-only">系上動態</span>
+          {!expanded && `（還有 ${earlierNews.length} 則）`}
+        </span>
+        <Chevron size={18} aria-hidden="true" />
+      </button>
+    </>
+  );
+}
+
 export function NewsTabs({ notices }: NewsTabsProps) {
   const [activeFilter, setActiveFilter] = useState<NewsFilter>('all');
   const tabBaseId = useId();
@@ -135,7 +177,7 @@ export function NewsTabs({ notices }: NewsTabsProps) {
           })}
         </div>
         <a className="news-tabs-source" href={departmentNewsSource} target="_blank" rel="noopener noreferrer">
-          更多系網消息
+          前往系網
           <ExternalLink size={13} aria-hidden="true" />
         </a>
       </div>
@@ -150,9 +192,10 @@ export function NewsTabs({ notices }: NewsTabsProps) {
           {showAssociation && notices.map((notice) => (
             <AssociationNoticeRow key={`${notice.category}-${notice.href}-${notice.title}`} notice={notice} />
           ))}
-          {showDepartment && departmentNews.map((item) => (
+          {showDepartment && latestNews.map((item) => (
             <DepartmentNewsRow key={item.href} item={item} />
           ))}
+          {showDepartment && earlierNews.length > 0 && <MoreDepartmentNews key={activeFilter} />}
         </div>
       </div>
     </section>
