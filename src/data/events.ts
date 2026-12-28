@@ -1,3 +1,5 @@
+import type { AcademicDate } from './academicDates';
+
 type BaseActivity = {
   id: string;
   status: 'scheduled' | 'cancelled';
@@ -34,6 +36,7 @@ export type GatheringActivity = BaseActivity & {
   venue: string;
   subsidy: { amount: number; eligibility: string };
   formPurpose: 'interest-survey';
+  supersededBy?: string;
   surveyNotice: string;
 };
 
@@ -150,6 +153,7 @@ export const gatheringEvent: GatheringActivity = {
   venue: '聚 日式鍋物',
   subsidy: { amount: 200, eligibility: '已繳交系學會費的同學' },
   formPurpose: 'interest-survey',
+  supersededBy: 'gathering-registration-115-1',
   surveyNotice: '本表單僅供參與意願調查，並非正式報名。後續將再公布正式報名資訊。',
   formUrl: 'https://forms.gle/BZJKAeYBpPhHPmYj9',
   verifiedOn: '2026-10-25',
@@ -241,13 +245,24 @@ function isDateKey(dateKey: string): boolean {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === dateKey;
 }
 
-export function activitiesOnDate(dateKey: string): Activity[] {
-  if (!isDateKey(dateKey)) return [];
-  return activities.filter((activity) => activity.status === 'scheduled' && activity.calendarVisible !== false
-    && activity.startDate <= dateKey && activity.endDate >= dateKey);
+export type CalendarItem = Activity | AcademicDate;
+export type CalendarFilter = 'all' | 'association' | 'academic';
+
+// Use the same set for day markers, the agenda and the next scheduled item.
+export function calendarItems(dates: readonly AcademicDate[], filter: CalendarFilter): CalendarItem[] {
+  const items: CalendarItem[] = filter === 'academic' ? [] : activities.filter((activity) =>
+    activity.status === 'scheduled' && activity.calendarVisible !== false
+    && !(activity.kind === 'gathering' && activity.supersededBy));
+  if (filter !== 'association') items.push(...dates);
+  return items;
 }
 
-export function activitiesInMonth(year: number, monthIndex: number): Activity[] {
+export function activitiesOnDate(dateKey: string, items = calendarItems([], 'association')): CalendarItem[] {
+  if (!isDateKey(dateKey)) return [];
+  return items.filter((item) => item.startDate <= dateKey && item.endDate >= dateKey);
+}
+
+export function activitiesInMonth(year: number, monthIndex: number, items = calendarItems([], 'association')): CalendarItem[] {
   if (!Number.isInteger(year) || year < 1 || year > 9999
     || !Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex > 11) return [];
   const yearKey = String(year).padStart(4, '0');
@@ -256,8 +271,7 @@ export function activitiesInMonth(year: number, monthIndex: number): Activity[] 
   const lastDate = new Date(`${firstDay}T00:00:00Z`);
   lastDate.setUTCMonth(lastDate.getUTCMonth() + 1, 0);
   const lastDay = lastDate.toISOString().slice(0, 10);
-  return activities.filter((activity) => activity.status === 'scheduled' && activity.calendarVisible !== false
-    && activity.startDate <= lastDay && activity.endDate >= firstDay);
+  return items.filter((item) => item.startDate <= lastDay && item.endDate >= firstDay);
 }
 
 export function registrationDeadlinePassed(
@@ -265,4 +279,67 @@ export function registrationDeadlinePassed(
   now: Date = new Date(),
 ): boolean {
   return now.getTime() >= new Date(activity.registrationClosesAt).getTime();
+}
+
+// Dates in the announcements refer to the campus time zone, even for visitors overseas.
+const taipeiDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' });
+
+export function taipeiDateKey(now: Date): string {
+  return taipeiDate.format(now);
+}
+
+export function activityEndsAt(activity: CalendarItem): number {
+  if (activity.kind === 'ai-news' || (activity.kind === 'academic' && activity.endTime)) {
+    return Date.parse(`${activity.endDate}T${activity.endTime}:00+08:00`);
+  }
+  // No end time was announced. Keep the event listed through its final day.
+  return Date.parse(`${activity.endDate}T00:00:00+08:00`) + 86_400_000;
+}
+
+export function isArchived(activity: Activity, now: Date): boolean {
+  return activity.status === 'cancelled'
+    || (activity.kind === 'gathering' && !!activity.supersededBy)
+    || now.getTime() >= activityEndsAt(activity);
+}
+
+export function activityStatus(activity: Activity, now: Date): string {
+  if (activity.status === 'cancelled') return '已取消';
+  if (activity.kind === 'gathering' && activity.supersededBy) return '前期意願調查';
+  if (now.getTime() >= activityEndsAt(activity)) return '已結束';
+  if (activity.kind === 'ai-news') return activity.registrationStatus === 'closed' ? '表單已關閉' : '免費參加';
+  if (activity.kind === 'gathering') return '意願調查';
+  return registrationDeadlinePassed(activity, now) ? '報名已截止' : '報名中';
+}
+
+export function activityDirectory(now: Date) {
+  const upcoming: Activity[] = [];
+  const archive: Activity[] = [];
+  for (const activity of activities) {
+    (isArchived(activity, now) ? archive : upcoming).push(activity);
+  }
+  upcoming.sort((a, b) => a.startDate.localeCompare(b.startDate));
+  archive.sort((a, b) => b.startDate.localeCompare(a.startDate));
+  return { upcoming, archive };
+}
+
+// Keep a cancellation visible in news until the original activity would have ended.
+export function currentAnnouncements(now: Date): Activity[] {
+  return activities
+    .filter((item) => activityEndsAt(item) > now.getTime() && !(item.kind === 'gathering' && item.supersededBy))
+    .sort((a, b) => b.verifiedOn.localeCompare(a.verifiedOn));
+}
+
+// Only re-render on an actual change of date, deadline or event status.
+export function nextActivityUpdate(now: Date, dates: readonly AcademicDate[] = []): number {
+  const midnight = Date.parse(`${taipeiDateKey(now)}T00:00:00+08:00`) + 86_400_000;
+  let next = midnight;
+  for (const activity of [...activities, ...dates]) {
+    const end = activityEndsAt(activity);
+    if (end > now.getTime()) next = Math.min(next, end);
+    if ('registrationClosesAt' in activity) {
+      const deadline = Date.parse(activity.registrationClosesAt);
+      if (deadline > now.getTime()) next = Math.min(next, deadline);
+    }
+  }
+  return next;
 }

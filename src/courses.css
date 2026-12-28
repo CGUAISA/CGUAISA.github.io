@@ -190,6 +190,15 @@
   font-size: 17px;
 }
 .reference-design .course-resource-links svg { flex-shrink: 0; color: var(--accent-text); }
+.reference-design .course-map-copy { min-width: 0; }
+.reference-design .course-map-copy > span { display: block; }
+.reference-design .course-map-copy small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
 
 .reference-design .course-year-field select:focus-visible,
 .reference-design #course-grade-panel:focus-visible {

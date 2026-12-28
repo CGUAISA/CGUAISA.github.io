@@ -279,6 +279,23 @@
 
 .freshman-page .freshman-course-section { margin-top: 30px; }
 
+.freshman-page .freshman-electives {
+  margin-block: 16px 22px;
+  border-block: 1px solid var(--line);
+}
+
+.freshman-page .freshman-electives summary {
+  padding: 13px 0;
+  color: var(--accent-text);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.freshman-page .freshman-electives .freshman-course-list {
+  margin-top: 0;
+}
+
 .freshman-page .freshman-course-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -359,6 +376,10 @@
   outline-offset: 4px;
 }
 
+.freshman-page .freshman-guide-detail {
+  scroll-margin-top: 110px;
+}
+
 @media (max-width: 900px) {
   .freshman-page .freshman-roadmap-layout {
     grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
@@ -377,6 +398,7 @@
   .freshman-page .freshman-stage-button > span:nth-child(2) { display: flex; align-items: baseline; gap: 14px; }
   .freshman-page .freshman-stage-button small { flex-shrink: 0; margin: 0; }
   .freshman-page .freshman-stage-button strong { font-size: 17px; }
+  .freshman-page .freshman-guide-detail { scroll-margin-top: 92px; }
   .freshman-page .freshman-learning-toolbar { flex-direction: column; align-items: start; gap: 14px; }
   .freshman-page .freshman-learning-toolbar > p { margin-bottom: 0; }
   .freshman-page .freshman-course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -10,6 +10,7 @@ import './freshman.css';
 import './learning-map.css';
 import './association-work.css';
 import './hero-campus.css';
+import './news-tabs.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

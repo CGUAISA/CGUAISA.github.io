@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import {
-  curricula, curriculumSourceUrl, courseCatalogUrl, courseMapUrl,
+  curricula, curriculumSourceUrl, courseCatalogUrl, getCourseMapResource,
   type Course, type Grade, type Semester,
 } from '../data/curriculum';
 
@@ -53,6 +53,7 @@ export default function CoursesPage() {
   const [{ admissionYear, grade }, setSelection] = useState(initialSelection);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const curriculum = curricula.find((item) => item.admissionYear === admissionYear)!;
+  const courseMapResource = getCourseMapResource(curriculum);
   const gradeLabel = gradeLabels[grade - 1];
   const gradeCourses = curriculum.courses.filter((course) => course.grades.includes(grade));
   const unspecified = gradeCourses.filter((course) => course.semester === 'unspecified');
@@ -178,7 +179,14 @@ export default function CoursesPage() {
           <h2 id="course-resources-title">選課入口</h2>
           <div className="course-resource-links">
             <a href={courseCatalogUrl} target="_blank" rel="noreferrer">課程查詢系統 <ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only">（開啟新分頁）</span></a>
-            <a href={courseMapUrl} target="_blank" rel="noreferrer">114 課程地圖 <ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only">（開啟新分頁）</span></a>
+            <a href={courseMapResource.url} target="_blank" rel="noopener noreferrer">
+              <span className="course-map-copy">
+                <span>{courseMapResource.label}</span>
+                {courseMapResource.note && <small>{courseMapResource.note}</small>}
+              </span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+              <span className="sr-only">（開啟新分頁）</span>
+            </a>
             <a href={curriculumSourceUrl} target="_blank" rel="noreferrer">學分抵修資料 <ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only">（開啟新分頁）</span></a>
           </div>
         </div>

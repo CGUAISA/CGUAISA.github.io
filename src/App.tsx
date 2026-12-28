@@ -5,8 +5,6 @@ import {
   BookOpen,
   Camera,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ChevronUp,
   ExternalLink,
   Mail,
@@ -19,12 +17,11 @@ import ResourceTabs from './components/ResourceTabs';
 import CoursesPage from './components/CoursesPage';
 import EventsPage from './components/EventsPage';
 import FreshmanPage from './components/FreshmanPage';
-import {
-  activitiesOnDate, activityHref, aiNewsEvent, aiNewsHref, gatheringEvent,
-  gatheringHref, gatheringRegistrationEvent, gatheringRegistrationHref, tripEvent,
-} from './data/events';
+import ActivityCalendar from './components/ActivityCalendar';
+import { NewsTabs } from './components/NewsTabs';
+import { currentAnnouncements, activityStatus, type Activity } from './data/events';
 import { useScrollReveal } from './hooks/useScrollReveal';
-import { useRegistrationDeadline } from './hooks/useRegistrationDeadline';
+import { useActivityClock } from './hooks/useActivityClock';
 
 type Theme = 'light' | 'dark';
 
@@ -34,19 +31,21 @@ const contact = {
   email: 'cguai2026@gmail.com',
 };
 
+function activityNotice(activity: Activity, now: Date) {
+  const status = activityStatus(activity, now);
+  const cancelled = activity.status === 'cancelled';
+  const lecture = activity.kind === 'ai-news';
+  const label = lecture && activity.registrationStatus === 'open' && !cancelled ? activity.subtitle : status;
+  return {
+    category: '活動消息',
+    marker: cancelled ? '取消' : lecture ? '講座' : activity.kind === 'gathering' ? '調查' : status === '報名中' ? '報名' : '截止',
+    title: `${activity.title}｜${label}`,
+    href: `/events/#${activity.id}`,
+    deadline: !cancelled && 'deadlineLabel' in activity ? `報名截止：${activity.deadlineLabel}` : undefined,
+  };
+}
+
 const notices = [
-  {
-    marker: '調查',
-    category: '活動消息',
-    title: `${gatheringEvent.title}｜前期意願調查`,
-    href: gatheringHref,
-  },
-  {
-    marker: tripEvent.status === 'cancelled' ? '取消' : '活動',
-    category: '活動消息',
-    title: `${tripEvent.term} ${tripEvent.title}${tripEvent.status === 'cancelled' ? '（已取消）' : ''}`,
-    href: activityHref,
-  },
   {
     marker: '常駐',
     category: '新生專區',
@@ -58,22 +57,6 @@ const notices = [
     category: '學生回饋',
     title: '有什麼事希望系學會協助？',
     href: '/#contact',
-  },
-];
-
-const events = [
-  {
-    number: '01',
-    title: gatheringEvent.title,
-    state: `${gatheringEvent.dateLabel} · 前期意願調查`,
-    href: gatheringHref,
-  },
-  {
-    number: '02',
-    title: tripEvent.title,
-    state: tripEvent.status === 'cancelled' ? '已取消' : tripEvent.dateLabel,
-    cancelled: tripEvent.status === 'cancelled',
-    href: activityHref,
   },
 ];
 
@@ -146,53 +129,6 @@ function DesktopMenu({ label, children }: { label: string; children: ReactNode }
   );
 }
 
-function NoticeRow({ notice }: { notice: (typeof notices)[number] & { deadline?: string } }) {
-  const content = (
-    <>
-      <span className="notice-marker">{notice.marker}</span>
-      <div className="notice-copy">
-        <span className="notice-category">{notice.category}</span>
-        <h3>{notice.title}</h3>
-        {notice.deadline && <small className="notice-deadline">{notice.deadline}</small>}
-      </div>
-      <ArrowRight className="notice-arrow" size={20} aria-hidden="true" />
-    </>
-  );
-
-  return notice.href ? (
-    <a className="notice-row notice-row-link" href={notice.href} data-reveal="up">{content}</a>
-  ) : (
-    <article className="notice-row" data-reveal="up">{content}</article>
-  );
-}
-
-function EventListItem({ event }: { event: (typeof events)[number] & { deadline?: string } }) {
-  const content = (
-    <>
-      <div className="activity-preview-heading">
-        <h3>{event.title}</h3>
-        <span className="activity-preview-state">{event.state}</span>
-        {event.deadline && <small className="activity-preview-deadline">{event.deadline}</small>}
-      </div>
-      {event.href && (
-        <span className="activity-preview-action">
-          {event.cancelled ? '查看公告' : '活動詳情'} <ArrowUpRight size={20} aria-hidden="true" />
-        </span>
-      )}
-    </>
-  );
-
-  return event.href ? (
-    <a className={`activity-preview-row ${event.cancelled ? 'is-cancelled' : 'is-scheduled'}`} href={event.href} data-reveal="up">
-      {content}
-    </a>
-  ) : (
-    <article className="activity-preview-row" data-reveal="up">
-      {content}
-    </article>
-  );
-}
-
 function AssociationWorkCard({ item }: { item: (typeof workItems)[number] }) {
   const Icon = item.icon;
 
@@ -204,82 +140,6 @@ function AssociationWorkCard({ item }: { item: (typeof workItems)[number] }) {
         <span className="association-work-link">{item.linkLabel}<ArrowRight size={18} aria-hidden="true" /></span>
       </div>
     </a>
-  );
-}
-
-function MiniCalendar() {
-  const today = new Date();
-  const [visibleMonth, setVisibleMonth] = useState(
-    () => new Date(today.getFullYear(), today.getMonth(), 1),
-  );
-  const year = visibleMonth.getFullYear();
-  const month = visibleMonth.getMonth();
-  const firstWeekday = new Date(year, month, 1).getDay();
-  const todayKey = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
-  const calendarDays = Array.from({ length: 42 }, (_, index) => {
-    const date = new Date(year, month, index - firstWeekday + 1);
-    return {
-      date,
-      inCurrentMonth: date.getMonth() === month,
-      isToday: `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}` === todayKey,
-    };
-  });
-
-  return (
-    <section id="calendar" className="mini-calendar" aria-label="月份行事曆">
-      <div className="mini-calendar-header">
-        <div>
-          <span>行事曆</span>
-          <h3 aria-live="polite" aria-atomic="true">{year} 年 {month + 1} 月</h3>
-        </div>
-        <div className="mini-calendar-controls">
-          <button
-            type="button"
-            onClick={() => setVisibleMonth(new Date(year, month - 1, 1))}
-            aria-label="上個月"
-          >
-            <ChevronLeft size={15} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setVisibleMonth(new Date(year, month + 1, 1))}
-            aria-label="下個月"
-          >
-            <ChevronRight size={15} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-      <div className="mini-calendar-weekdays" aria-hidden="true">
-        {['日', '一', '二', '三', '四', '五', '六'].map((day) => <span key={day}>{day}</span>)}
-      </div>
-      <div className="mini-calendar-grid">
-        {calendarDays.map(({ date, inCurrentMonth, isToday }) => {
-          const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-          const dayActivities = activitiesOnDate(dateKey);
-          const dateCell = (
-            <time
-              dateTime={dateKey}
-              className={`${inCurrentMonth ? '' : 'is-outside'}${isToday ? ' is-today' : ''}${dayActivities.length ? ' is-event-day' : ''}`}
-              aria-current={isToday ? 'date' : undefined}
-            >
-              {date.getDate()}
-            </time>
-          );
-          return dayActivities.length ? (
-            <a
-              key={dateKey}
-              className={`calendar-event-day${isToday ? ' is-today' : ''}`}
-              href={`/events/#${dayActivities[0].id}`}
-              aria-label={`${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日：${dayActivities.map((activity) => activity.title).join('、')}，查看活動詳情`}
-            >{dateCell}</a>
-          ) : <span key={dateKey}>{dateCell}</span>;
-        })}
-      </div>
-      <p className="mini-calendar-note">
-        <span><i aria-hidden="true" />今天・{today.getMonth() + 1}/{today.getDate()}</span>
-        <span><i className="calendar-event-key" aria-hidden="true" />活動</span>
-      </p>
-    </section>
   );
 }
 
@@ -343,42 +203,12 @@ function TeamPage() {
 
 export default function Home() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const gatheringRegistrationClosed = useRegistrationDeadline(gatheringRegistrationEvent);
-  const aiNewsRegistrationClosed = aiNewsEvent.registrationStatus === 'closed';
-  const gatheringDeadlineHint = `報名截止：${gatheringRegistrationEvent.deadlineLabel.replace(/^\d{4}\//, '').replace(/（[^）]*）/, ' ')}`;
+  const now = useActivityClock();
   useScrollReveal();
 
   const homeNotices = [
-    {
-      marker: '講座',
-      category: '活動消息',
-      title: `${aiNewsEvent.title}｜${aiNewsRegistrationClosed ? '表單已關閉' : aiNewsEvent.subtitle}`,
-      href: aiNewsHref,
-    },
-    {
-      marker: gatheringRegistrationClosed ? '截止' : '報名',
-      category: '活動消息',
-      title: `${gatheringRegistrationEvent.title}｜${gatheringRegistrationClosed ? '報名已截止' : '正式報名'}`,
-      href: gatheringRegistrationHref,
-      deadline: gatheringDeadlineHint,
-    },
+    ...currentAnnouncements(now).map((item) => activityNotice(item, now)),
     ...notices,
-  ];
-  const homeEvents = [
-    {
-      number: aiNewsEvent.id,
-      title: aiNewsEvent.title,
-      state: `${aiNewsEvent.dateLabel} · ${aiNewsRegistrationClosed ? '表單已關閉' : '免費參加'}`,
-      href: aiNewsHref,
-    },
-    {
-      number: 'gathering-registration',
-      title: '大家聚・正式報名',
-      state: `${gatheringRegistrationEvent.dateLabel}${gatheringRegistrationClosed ? ' · 報名已截止' : ''}`,
-      href: gatheringRegistrationHref,
-      deadline: gatheringDeadlineHint,
-    },
-    ...events,
   ];
 
   useEffect(() => {
@@ -491,7 +321,7 @@ export default function Home() {
         </div>
       </header>
 
-      {isTeamPage ? <TeamPage /> : isCoursesPage ? <CoursesPage /> : isEventsPage ? <EventsPage /> : isFreshmanPage ? <FreshmanPage /> : <main id="main-content">
+      {isTeamPage ? <TeamPage /> : isCoursesPage ? <CoursesPage /> : isEventsPage ? <EventsPage now={now} /> : isFreshmanPage ? <FreshmanPage /> : <main id="main-content">
         <section id="top" className="hero campus-hero" aria-labelledby="home-hero-title">
           <div className="container hero-grid campus-hero-grid">
             <div className="hero-copy campus-hero-copy">
@@ -534,11 +364,7 @@ export default function Home() {
             </div>
 
             <div className="content-grid">
-              <div className="notice-list">
-                {homeNotices.map((notice) => (
-                  <NoticeRow key={notice.href ?? notice.title} notice={notice} />
-                ))}
-              </div>
+              <NewsTabs notices={homeNotices} />
 
               <aside className="quick-panel" aria-label="常用入口" data-reveal="right">
                 <div className="quick-panel-heading">
@@ -580,14 +406,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="home-activities-layout">
-              <MiniCalendar />
-              <div className="home-activity-list" aria-label="近期活動列表">
-                {homeEvents.map((event) => (
-                  <EventListItem key={event.number} event={event} />
-                ))}
-              </div>
-            </div>
+            <ActivityCalendar now={now} />
           </div>
         </section>
 

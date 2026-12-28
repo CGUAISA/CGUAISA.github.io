@@ -2,9 +2,9 @@
   {
     "admissionYear": 112,
     "program": "學系",
-    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/71e09395-03a4-4ddd-9be7-d2a965c1e578.pdf",
-    "revision": "115.4.16修訂",
-    "verifiedOn": "2026-10-08",
+    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/996882ed-a97c-4226-a62e-11b9691d88d6.pdf",
+    "revision": "115.10.30修訂",
+    "verifiedOn": "2026-12-29",
     "courses": [
       {
         "name": "離散數學",
@@ -313,15 +313,6 @@
         "kind": "elective"
       },
       {
-        "name": "實習(2)",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 4,
-        "kind": "elective"
-      },
-      {
         "name": "海外研讀",
         "grades": [
           4
@@ -338,36 +329,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "✽ 請選讀大學部113學年度入學三年級開設課程"
-      },
-      {
-        "name": "健康資料管理與分析",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective",
-        "note": "✽ 請選讀大學部113學年度入學三年級開設課程"
-      },
-      {
-        "name": "深度學習專題",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
-        "name": "語音處理",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective",
-        "note": "✽ 請選讀大學部113學年度入學三年級開設課程"
+        "note": "✽ 請選讀 113 學年度入學的大三課程。"
       },
       {
         "name": "資訊檢索與擷取",
@@ -376,30 +338,7 @@
         ],
         "semester": "lower",
         "credits": 3,
-        "kind": "elective",
-        "note": "✽ 請選讀大學部113學年度入學三年級開設課程"
-      },
-      {
-        "name": "智慧物聯網",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
-        "group": "碩士班選修"
-      },
-      {
-        "name": "區塊鏈技術基礎與應用",
-        "grades": [
-          4
-        ],
-        "semester": "upper",
-        "credits": 3,
-        "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
-        "group": "碩士班選修"
+        "kind": "elective"
       },
       {
         "name": "基因組數據科學",
@@ -409,7 +348,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -420,7 +358,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -431,7 +369,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -442,7 +379,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -453,7 +390,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -464,7 +401,17 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
+        "note": "進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "區塊鏈技術基礎與應用",
+        "grades": [
+          4
+        ],
+        "semester": "upper",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -475,7 +422,27 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "機器學習與其醫學應用",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "智慧物聯網",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -486,7 +453,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -497,7 +464,6 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
         "group": "碩士班選修"
       },
       {
@@ -508,7 +474,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -519,23 +485,46 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；★ 英語授課",
+        "note": "★ 英語授課",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "AI晶片設計",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與臨床決策",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       }
     ],
     "notes": [
-      "畢業128學分；必修60學分、選修40學分，其中本系開設選修至少30學分。",
-      "✽ 課程須選讀大學部113學年度入學三年級開設課程；年級與學期仍依112級原表欄位記錄。",
-      "虛線欄位為本系碩士班開設課程，可認列系選修；資料依原表建議年級與學期記錄，實際開課以當學期公告為準。",
+      "畢業需 128 學分，含必修 60 學分、選修 40 學分（系選修至少 30 學分）。",
+      "必修「AI程式語言」可抵免通識「人工智慧概論」1 學分，抵免後通識共需 28 學分。",
+      "每學期修習 12 至 25 學分，大四下限為 9 學分。",
+      "零學分必修包含大一、大二體育及深耕學園。畢業須符合校定英文門檻。",
+      "✽「虛擬與擴充實境」請選讀 113 學年度入學的大三課程。",
+      "本系碩士班選修皆可認列系選修，實際開課以當學期公告為準。",
       "★ 表示英語授課。"
     ]
   },
   {
     "admissionYear": 113,
     "program": "學系",
-    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/50421861-cc5c-4335-9ead-b15f7ca716df.pdf",
-    "revision": "115.4.16修訂",
-    "verifiedOn": "2026-10-08",
+    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/be6f97d3-b35b-46e0-9dbb-3dd87d1adba0.pdf",
+    "revision": "115.10.30修訂",
+    "verifiedOn": "2026-12-29",
     "courses": [
       {
         "name": "程式設計",
@@ -787,7 +776,8 @@
         ],
         "semester": "lower",
         "credits": 3,
-        "kind": "elective"
+        "kind": "elective",
+        "note": "進階課程"
       },
       {
         "name": "人體疾病概論",
@@ -814,7 +804,8 @@
         ],
         "semester": "lower",
         "credits": 3,
-        "kind": "elective"
+        "kind": "elective",
+        "note": "進階課程"
       },
       {
         "name": "作業系統",
@@ -835,38 +826,11 @@
         "kind": "elective"
       },
       {
-        "name": "健康資料管理與分析",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
-        "name": "語音處理",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
         "name": "實習(1)",
         "grades": [
           4
         ],
         "semester": "upper",
-        "credits": 4,
-        "kind": "elective"
-      },
-      {
-        "name": "實習(2)",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
         "credits": 4,
         "kind": "elective"
       },
@@ -877,15 +841,6 @@
         ],
         "semester": "upper",
         "credits": 1,
-        "kind": "elective"
-      },
-      {
-        "name": "深度學習專題",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
         "kind": "elective"
       },
       {
@@ -905,7 +860,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -916,7 +871,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -927,7 +881,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -938,7 +891,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -949,7 +902,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -960,7 +912,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -971,7 +923,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -982,7 +934,17 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
+        "note": "進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與音樂導論",
+        "grades": [
+          4
+        ],
+        "semester": "upper",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -993,7 +955,16 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "機器學習與其醫學應用",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -1004,7 +975,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1015,7 +986,6 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
         "group": "碩士班選修"
       },
       {
@@ -1026,7 +996,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1037,22 +1007,45 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；★ 英語授課",
+        "note": "★ 英語授課",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "AI晶片設計",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與臨床決策",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       }
     ],
     "notes": [
-      "畢業128學分；必修60學分、選修40學分，其中本系開設選修至少30學分。",
-      "虛線欄位為本系碩士班開設課程，可認列系選修；資料依原表建議年級與學期記錄，實際開課以當學期公告為準。",
+      "畢業需 128 學分，含必修 60 學分、選修 40 學分（系選修至少 30 學分）。",
+      "必修「AI程式語言」可抵免通識「人工智慧概論」1 學分，抵免後通識共需 28 學分。",
+      "每學期修習 12 至 25 學分，大四下限為 9 學分。",
+      "零學分必修包含大一、大二體育及深耕學園。畢業須符合校定英文門檻。",
+      "本系碩士班選修皆可認列系選修，實際開課以當學期公告為準。",
       "★ 表示英語授課。"
     ]
   },
   {
     "admissionYear": 114,
     "program": "學系",
-    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/8920742e-b20f-4a29-ae67-443a589993dc.pdf",
-    "revision": "115.4.16修訂",
-    "verifiedOn": "2026-10-08",
+    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/0878f85e-247e-4c9d-8f67-64d88dc27f29.pdf",
+    "revision": "115.10.30修訂",
+    "verifiedOn": "2026-12-29",
     "courses": [
       {
         "name": "程式設計",
@@ -1298,7 +1291,16 @@
         "kind": "elective"
       },
       {
-        "name": "計算機網路",
+        "name": "電腦網路",
+        "grades": [
+          2
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective"
+      },
+      {
+        "name": "全端智慧系統實務",
         "grades": [
           2
         ],
@@ -1331,7 +1333,8 @@
         ],
         "semester": "lower",
         "credits": 3,
-        "kind": "elective"
+        "kind": "elective",
+        "note": "進階課程"
       },
       {
         "name": "作業系統",
@@ -1352,38 +1355,11 @@
         "kind": "elective"
       },
       {
-        "name": "健康資料管理與分析",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
-        "name": "語音處理",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
         "name": "實習(1)",
         "grades": [
           4
         ],
         "semester": "upper",
-        "credits": 4,
-        "kind": "elective"
-      },
-      {
-        "name": "實習(2)",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
         "credits": 4,
         "kind": "elective"
       },
@@ -1394,15 +1370,6 @@
         ],
         "semester": "upper",
         "credits": 1,
-        "kind": "elective"
-      },
-      {
-        "name": "深度學習專題",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
         "kind": "elective"
       },
       {
@@ -1422,7 +1389,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1433,7 +1400,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -1444,7 +1410,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
+        "note": "可採認健康數據科學研究所「基因組數據科學」的學分。",
         "group": "碩士班選修"
       },
       {
@@ -1455,7 +1421,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1466,7 +1432,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -1477,7 +1442,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1488,7 +1453,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1499,7 +1464,17 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
+        "note": "進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與音樂導論",
+        "grades": [
+          4
+        ],
+        "semester": "upper",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -1510,7 +1485,16 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "機器學習與其醫學應用",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -1521,7 +1505,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1532,7 +1516,6 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
         "group": "碩士班選修"
       },
       {
@@ -1543,7 +1526,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1554,23 +1537,46 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；★ 英語授課",
+        "note": "★ 英語授課",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "AI晶片設計",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與臨床決策",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       }
     ],
     "notes": [
-      "畢業128學分；必修61學分、選修43學分，其中本系開設選修至少33學分。",
-      "他系選修最多承認10學分；資工系大三（含）以上課程可另認列本系選修，最多12學分。",
-      "虛線欄位為本系碩士班開設課程，可認列系選修；資料依原表建議年級與學期記錄，實際開課以當學期公告為準。",
+      "畢業需 128 學分，含必修 61 學分、選修 43 學分（系選修至少 33 學分）。",
+      "他系選修最多認列 10 學分，不含通識、體育及全民國防教育軍事訓練。資工系大三以上課程可另計系選修，最多 12 學分。",
+      "必修「AI程式語言」可抵免通識「人工智慧概論」1 學分，抵免後通識共需 24 學分。",
+      "每學期修習 12 至 25 學分，大四下限為 9 學分。",
+      "零學分必修包含大一、大二體育。畢業須符合校定英文門檻。",
+      "本系碩士班選修皆可認列系選修，實際開課以當學期公告為準。",
       "★ 表示英語授課。"
     ]
   },
   {
     "admissionYear": 115,
     "program": "學系",
-    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/ea32b91a-0b4a-42d6-af47-6bc76bedecbf.pdf",
-    "revision": "115.4.16修訂",
-    "verifiedOn": "2026-10-08",
+    "sourceUrl": "https://www.cgu.edu.tw/Uploads/upload/d28a5bbe-a67b-4d9b-8931-3a102a403123.pdf",
+    "revision": "115.10.30修訂",
+    "verifiedOn": "2026-12-29",
     "courses": [
       {
         "name": "程式設計",
@@ -1846,7 +1852,16 @@
         "kind": "elective"
       },
       {
-        "name": "計算機網路",
+        "name": "電腦網路",
+        "grades": [
+          2
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective"
+      },
+      {
+        "name": "全端智慧系統實務",
         "grades": [
           2
         ],
@@ -1879,7 +1894,8 @@
         ],
         "semester": "lower",
         "credits": 3,
-        "kind": "elective"
+        "kind": "elective",
+        "note": "進階課程"
       },
       {
         "name": "作業系統",
@@ -1900,38 +1916,11 @@
         "kind": "elective"
       },
       {
-        "name": "健康資料管理與分析",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
-        "name": "語音處理",
-        "grades": [
-          3
-        ],
-        "semester": "lower",
-        "credits": 3,
-        "kind": "elective"
-      },
-      {
         "name": "實習(1)",
         "grades": [
           4
         ],
         "semester": "upper",
-        "credits": 4,
-        "kind": "elective"
-      },
-      {
-        "name": "實習(2)",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
         "credits": 4,
         "kind": "elective"
       },
@@ -1942,15 +1931,6 @@
         ],
         "semester": "upper",
         "credits": 1,
-        "kind": "elective"
-      },
-      {
-        "name": "深度學習專題",
-        "grades": [
-          4
-        ],
-        "semester": "lower",
-        "credits": 3,
         "kind": "elective"
       },
       {
@@ -1970,7 +1950,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -1981,7 +1961,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -1992,7 +1971,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -2003,7 +1981,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -2014,7 +1992,6 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
         "group": "碩士班選修"
       },
       {
@@ -2025,7 +2002,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -2036,7 +2013,7 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -2047,7 +2024,17 @@
         "semester": "upper",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準",
+        "note": "進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與音樂導論",
+        "grades": [
+          4
+        ],
+        "semester": "upper",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -2058,7 +2045,16 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "機器學習與其醫學應用",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       },
       {
@@ -2069,7 +2065,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -2080,7 +2076,6 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程",
         "group": "碩士班選修"
       },
       {
@@ -2091,7 +2086,7 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；原表標示進階課程；★ 英語授課",
+        "note": "進階課程・★ 英語授課",
         "group": "碩士班選修"
       },
       {
@@ -2102,15 +2097,38 @@
         "semester": "lower",
         "credits": 3,
         "kind": "elective",
-        "note": "碩士班選修；原表為選課建議版，實際開課以當學期公告為準；★ 英語授課",
+        "note": "★ 英語授課",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "AI晶片設計",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
+        "group": "碩士班選修"
+      },
+      {
+        "name": "人工智慧與臨床決策",
+        "grades": [
+          4
+        ],
+        "semester": "lower",
+        "credits": 3,
+        "kind": "elective",
         "group": "碩士班選修"
       }
     ],
     "notes": [
-      "畢業128學分；必修61學分、選修43學分，其中本系開設選修至少33學分。",
+      "畢業需 128 學分，含必修 61 學分、選修 43 學分（系選修至少 33 學分）。",
       "普通物理學、有機化學、普通生物學三選一，且須修習通過。",
-      "他系選修最多承認10學分；資工系大三（含）以上課程可另認列本系選修，最多12學分。",
-      "虛線欄位為本系碩士班開設課程，可認列系選修；資料依原表建議年級與學期記錄，實際開課以當學期公告為準。",
+      "他系選修最多認列 10 學分，不含通識、體育及全民國防教育軍事訓練。資工系大三以上課程可另計系選修，最多 12 學分。",
+      "必修「AI程式語言」可抵免通識「人工智慧概論」1 學分，抵免後通識共需 24 學分。",
+      "每學期修習 12 至 25 學分，大四下限為 9 學分。",
+      "零學分必修包含大一、大二體育。畢業須符合校定英文門檻。",
+      "本系碩士班選修皆可認列系選修，實際開課以當學期公告為準。",
       "★ 表示英語授課。"
     ]
   }

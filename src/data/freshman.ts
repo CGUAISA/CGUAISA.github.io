@@ -179,6 +179,6 @@ export const learningStages: LearningStage[] = [
   },
 ];
 
-export function getRoadmapCourses(curriculum: Curriculum, grade: Grade): Course[] {
-  return curriculum.courses.filter((course) => course.kind === 'required' && course.grades.includes(grade));
+export function getRoadmapCourses(curriculum: Curriculum, grade: Grade, kind: Course['kind'] = 'required'): Course[] {
+  return curriculum.courses.filter((course) => course.kind === kind && course.grades.includes(grade));
 }

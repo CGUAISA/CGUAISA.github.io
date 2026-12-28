@@ -534,8 +534,11 @@
   text-underline-offset: 4px;
 }
 
-.reference-design .mini-calendar-grid a.calendar-event-day {
+.reference-design .mini-calendar-grid button.calendar-event-day {
   position: relative;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   display: grid;
   min-width: 0;
   min-height: 34px;
@@ -545,7 +548,7 @@
   transition: background-color 180ms ease;
 }
 
-.reference-design .mini-calendar-grid a.calendar-event-day time {
+.reference-design .mini-calendar-grid button.calendar-event-day time {
   width: 100%;
 }
 
@@ -564,16 +567,24 @@
   content: "";
 }
 
-.reference-design .mini-calendar-grid a.calendar-event-day.is-today {
+.reference-design .mini-calendar-grid button.calendar-event-day.is-today {
   background: var(--accent);
 }
 
-.reference-design .mini-calendar-grid a.calendar-event-day.is-today time,
+.reference-design .mini-calendar-grid button.calendar-event-day.is-today time,
 .reference-design .mini-calendar-grid time.is-event-day.is-today {
   color: var(--accent-contrast);
 }
 
-.reference-design .mini-calendar-grid a.calendar-event-day:focus-visible {
+.reference-design .mini-calendar-grid button.calendar-event-day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.reference-design .mini-calendar-grid button.calendar-event-day[aria-pressed="true"].is-today {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+.reference-design .mini-calendar-grid button.calendar-event-day:focus-visible {
   z-index: 1;
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -666,6 +677,18 @@
   padding-top: 0;
 }
 
+.reference-design .calendar-directory {
+  margin-top: 24px;
+  scroll-margin-top: 112px;
+}
+
+.reference-design .calendar-directory > .filter-segmented {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 .reference-design .home-activities-layout {
   display: grid;
   grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
@@ -722,6 +745,16 @@
   transition: border-color 180ms ease, color 180ms ease;
 }
 
+.reference-design .home-activities .mini-calendar-controls .calendar-reset {
+  width: auto;
+  min-width: 54px;
+  padding-inline: 10px;
+  color: var(--accent-text);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .reference-design .home-activities .mini-calendar-controls button svg {
   width: 18px;
   height: 18px;
@@ -739,12 +772,12 @@
 }
 
 .reference-design .home-activities .mini-calendar-grid {
-  gap: 4px 0;
+  gap: 4px 2px;
   margin-top: 2px;
 }
 
 .reference-design .home-activities .mini-calendar-grid > span,
-.reference-design .home-activities .mini-calendar-grid a.calendar-event-day,
+.reference-design .home-activities .mini-calendar-grid button.calendar-event-day,
 .reference-design .home-activities .mini-calendar-grid time {
   min-width: 0;
   min-height: 44px;
@@ -769,88 +802,284 @@
 }
 
 .reference-design .home-activity-list {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
   min-width: 0;
   padding-left: clamp(30px, 4vw, 56px);
   border-left: 1px solid var(--line);
+  scroll-margin-top: 104px;
+}
+
+.reference-design .agenda-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 68px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reference-design .agenda-heading h3,
+.reference-design .agenda-empty h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.reference-design .agenda-heading button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.reference-design .agenda-empty {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 36px 8px 20px;
+  text-align: center;
+}
+
+.reference-design .agenda-empty > svg {
+  box-sizing: content-box;
+  padding: 22px;
+  color: var(--accent-text);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 9%, var(--page));
+}
+
+.reference-design .archive-link,
+.reference-design .agenda-heading button,
+.reference-design .agenda-empty button,
+.reference-design .survey-original,
+.reference-design .event-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-text);
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.reference-design :is(.archive-link, .agenda-heading button, .agenda-empty button, .survey-original, .event-back):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reference-design .archive-link {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+
+.reference-design .agenda-empty:has(+ .archive-link) {
+  flex: none;
+  margin-block: auto 0;
+  padding-bottom: 0;
+}
+
+.reference-design .agenda-empty + .archive-link {
+  align-self: center;
+  margin-block: 18px auto;
+  padding: 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 .reference-design .activity-preview-row {
   display: flex;
-  min-width: 0;
-  min-height: 136px;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin: 0;
-  padding-block: 28px;
+  gap: 18px;
+  padding-block: 24px;
   border-bottom: 1px solid var(--line);
   color: var(--text);
-}
-
-.reference-design .activity-preview-row:first-child {
-  padding-top: 12px;
 }
 
 .reference-design .activity-preview-heading {
   min-width: 0;
 }
 
-.reference-design .activity-preview-heading h3 {
-  margin: 0;
-  color: var(--text);
-  font-size: 28px;
+.reference-design .activity-preview-heading strong {
+  display: block;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.03em;
+  line-height: 1.55;
   overflow-wrap: anywhere;
   transition: color 180ms ease;
 }
 
-.reference-design .activity-preview-state {
-  display: block;
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+.reference-design .activity-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+  color: var(--text-soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
-.reference-design .activity-preview-action {
+.reference-design .activity-preview-meta span {
+  padding: 1px 10px;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-raised));
+}
+
+.reference-design .activity-preview-meta span.past {
+  color: var(--text-soft);
+  background: var(--surface);
+}
+
+.reference-design .activity-preview-row > svg {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.reference-design .academic-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.reference-design .academic-row summary {
+  padding-block: 19px;
+  border: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.reference-design .academic-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.reference-design .academic-row[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+.reference-design .academic-row summary:hover strong,
+.reference-design .academic-row[open] summary strong {
+  color: var(--accent-text);
+}
+
+.reference-design .academic-actions {
+  padding: 0 0 20px;
+}
+
+.reference-design .academic-actions > a {
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: 6px;
   color: var(--accent-text);
   font-size: 16px;
+  font-weight: 600;
+}
+
+.reference-design .academic-actions > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reference-design .academic-actions .calendar-links {
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.reference-design .event-index,
+.reference-design .event-record {
+  scroll-margin-top: 104px;
+}
+
+.reference-design :is(.event-index, .event-record, .home-activity-list):focus {
+  outline: none;
+}
+
+.reference-design .event-index:focus-visible > h2,
+.reference-design .event-record:focus-visible > .event-back,
+.reference-design .home-activity-list:focus-visible h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 8px;
+}
+
+.reference-design .event-index + .event-index {
+  margin-top: 48px;
+}
+
+.reference-design .event-index h2 {
+  margin: 0;
+  padding-bottom: 20px;
+  font-size: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reference-design .event-index p {
+  color: var(--text-soft);
+}
+
+.reference-design .event-back {
+  margin-bottom: 20px;
+}
+
+.reference-design .calendar-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  font-size: 16px;
+}
+
+.reference-design .calendar-links > span {
+  margin-right: 6px;
+  color: var(--text-soft);
   font-weight: 500;
-  white-space: nowrap;
 }
 
-.reference-design .activity-preview-action svg {
-  transition: translate 180ms ease;
+.reference-design .calendar-links a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 14px;
+  color: var(--accent-text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 600;
 }
 
-.reference-design .home-activities a.activity-preview-row:focus-visible,
+.reference-design .calendar-links a:hover,
+.reference-design .agenda-empty + .archive-link:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.reference-design .activity-preview-row:focus-visible,
 .reference-design .home-activities .mini-calendar-controls button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 5px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .reference-design a.activity-preview-row:hover .activity-preview-heading h3 {
+  .reference-design a.activity-preview-row:hover .activity-preview-heading strong {
     color: var(--accent-text);
   }
 
-  .reference-design a.activity-preview-row:hover .activity-preview-action svg {
-    translate: 2px -2px;
-  }
-
-  .reference-design .mini-calendar-grid a.calendar-event-day:hover {
+  .reference-design .mini-calendar-grid button.calendar-event-day:hover {
     background: color-mix(in srgb, var(--accent) 17%, var(--surface));
   }
 
-  .reference-design .mini-calendar-grid a.calendar-event-day.is-today:hover {
+  .reference-design .mini-calendar-grid button.calendar-event-day.is-today:hover {
     background: var(--accent-hover);
   }
 
@@ -882,10 +1111,8 @@
     border-left: 0;
   }
 
-  .reference-design .activity-preview-row,
-  .reference-design .activity-preview-row:first-child {
-    min-height: 120px;
-    padding-block: 24px;
+  .reference-design .agenda-empty {
+    padding-top: 24px;
   }
 
   .reference-design .trip-days {
@@ -945,6 +1172,15 @@
 }
 
 @media (max-width: 540px) {
+  .reference-design .calendar-directory .filter-segmented-button {
+    font-size: 15px;
+    padding-inline: clamp(8px, 3vw, 14px);
+  }
+
+  .reference-design .agenda-heading h3 {
+    font-size: 19px;
+  }
+
   .reference-design .home-activities-layout {
     gap: 28px;
     margin-top: 30px;
@@ -963,22 +1199,22 @@
     gap: 6px;
   }
 
-  .reference-design .activity-preview-row {
-    align-items: flex-start;
-    gap: 16px;
+  .reference-design .activity-preview-heading strong,
+  .reference-design .agenda-empty h3 {
+    font-size: 19px;
   }
 
-  .reference-design .activity-preview-heading h3 {
-    font-size: 24px;
+  .reference-design .calendar-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .reference-design .activity-preview-state {
-    margin-top: 8px;
+  .reference-design .calendar-links a {
+    padding-inline: 4px;
   }
 
-  .reference-design .activity-preview-action {
-    gap: 6px;
-    font-size: 15px;
+  .reference-design .event-index h2 {
+    font-size: 23px;
   }
 
   .reference-design .events-hero .breadcrumb {
@@ -1064,18 +1300,37 @@
   }
 }
 
+@media (max-width: 380px) {
+  .reference-design .home-activities .mini-calendar-header {
+    gap: 6px;
+  }
+
+  .reference-design .home-activities .mini-calendar-header h3 {
+    font-size: 18px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .reference-design .home-activities .mini-calendar-controls {
+    gap: 4px;
+  }
+
+  .reference-design .home-activities .mini-calendar-controls .calendar-reset {
+    min-width: 44px;
+    padding-inline: 6px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reference-design .activity-preview-heading h3,
-  .reference-design .activity-preview-action svg,
+  .reference-design .activity-preview-heading strong,
   .reference-design .home-activities .mini-calendar-controls button,
-  .reference-design .mini-calendar-grid a.calendar-event-day,
+  .reference-design .mini-calendar-grid button.calendar-event-day,
   .reference-design .calendar-event-link,
   .reference-design .event-card-link svg {
     transition: none;
   }
 
-  .reference-design .event-card-link:hover svg,
-  .reference-design a.activity-preview-row:hover .activity-preview-action svg {
+  .reference-design .event-card-link:hover svg {
     translate: none;
   }
 }

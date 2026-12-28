@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
+import { academicDates } from '../src/data/academicDates.ts';
 import {
   activities,
   activityHref,
   activitiesInMonth,
   activitiesOnDate,
+  calendarItems,
+  activityEndsAt,
+  activityDirectory,
+  activityStatus,
+  currentAnnouncements,
+  isArchived,
+  nextActivityUpdate,
+  taipeiDateKey,
   aiNewsEvent,
   aiNewsHref,
   gatheringEvent,
@@ -141,6 +150,7 @@ assert.deepEqual(gatheringEvent, {
   venue: '聚 日式鍋物',
   subsidy: { amount: 200, eligibility: '已繳交系學會費的同學' },
   formPurpose: 'interest-survey',
+  supersededBy: gatheringRegistrationEvent.id,
   surveyNotice: '本表單僅供參與意願調查，並非正式報名。後續將再公布正式報名資訊。',
   formUrl: 'https://forms.gle/BZJKAeYBpPhHPmYj9',
   verifiedOn: '2026-10-25',
@@ -252,6 +262,31 @@ for (const timestamp of ['2026-11-07T00:00:00+08:00', '2026-11-07T00:00:00.001+0
   assert.equal(registrationDeadlinePassed(gatheringRegistrationEvent, new Date(timestamp)), true, `Registration remained open at ${timestamp}`);
 }
 
+// Closing registration does not end an activity. Superseded and cancelled records
+// stay accessible in the archive, but never duplicate a scheduled calendar entry.
+const beforeLectureEnd = new Date('2026-11-16T12:59:59.999+08:00');
+const lectureEnd = new Date('2026-11-16T05:00:00Z');
+const dinnerEnd = new Date('2026-11-18T16:00:00Z');
+const december = new Date('2026-12-15T00:00:00+08:00');
+assert.deepEqual(activityDirectory(beforeLectureEnd).upcoming, [aiNewsEvent, gatheringRegistrationEvent]);
+assert.equal(activityStatus(aiNewsEvent, beforeLectureEnd), '表單已關閉');
+assert.equal(nextActivityUpdate(beforeLectureEnd), lectureEnd.getTime());
+assert.deepEqual(activityDirectory(lectureEnd).upcoming, [gatheringRegistrationEvent]);
+assert.equal(activityStatus(aiNewsEvent, lectureEnd), '已結束');
+assert.equal(activityStatus(gatheringRegistrationEvent, lectureEnd), '報名已截止');
+assert.equal(activityStatus(gatheringEvent, lectureEnd), '前期意願調查');
+assert.equal(activityStatus(tripEvent, december), '已取消');
+assert.equal(taipeiDateKey(new Date(dinnerEnd.getTime() - 1)), '2026-11-18');
+assert.equal(taipeiDateKey(dinnerEnd), '2026-11-19');
+assert(!isArchived(gatheringRegistrationEvent, new Date(dinnerEnd.getTime() - 1)));
+assert(isArchived(gatheringRegistrationEvent, dinnerEnd));
+assert.deepEqual(currentAnnouncements(dinnerEnd), [tripEvent]);
+assert.deepEqual(currentAnnouncements(december), []);
+assert.deepEqual(activityDirectory(december).upcoming, []);
+assert.deepEqual(activityDirectory(december).archive, [tripEvent, gatheringRegistrationEvent, gatheringEvent, aiNewsEvent]);
+assert.equal(nextActivityUpdate(december), Date.parse('2026-12-15T16:00:00Z'));
+assert.equal(nextActivityUpdate(new Date('2026-11-06T23:59:59+08:00')), Date.parse(gatheringRegistrationEvent.registrationClosesAt));
+
 // Temporary scheduled fixtures keep normal calendar coverage separate from the cancelled trip.
 const scheduledTrip = { ...tripEvent, id: 'scheduled-date-test-only', status: 'scheduled' };
 const crossingMonth = { ...scheduledTrip, id: 'month-test-only', startDate: '2026-10-31', endDate: '2026-11-02' };
@@ -285,4 +320,29 @@ try {
   activities.splice(reviewedActivityCount);
 }
 
-console.log('AI News facts, preserved survey, formal registration subsidies, calendar filtering and Taipei deadline boundaries — OK');
+const all = calendarItems(academicDates, 'all');
+const academic = calendarItems(academicDates, 'academic');
+const association = calendarItems(academicDates, 'association');
+assert.deepEqual(association, [aiNewsEvent, gatheringRegistrationEvent]);
+assert.deepEqual(academic, academicDates);
+assert.equal(new Set(all.map(({ id }) => id)).size, association.length + academic.length);
+assert.deepEqual(activitiesInMonth(2026, 10, all), association);
+assert.deepEqual(activitiesInMonth(2026, 10, academic), []);
+assert.deepEqual(activitiesInMonth(2027, 1, association), []);
+const february = activitiesInMonth(2027, 1, all);
+assert.deepEqual(february, activitiesInMonth(2027, 1, academic));
+assert.equal(february.length, 3);
+assert.equal(nextActivityUpdate(new Date('2027-01-31T16:45:00+08:00'), academicDates),
+  Date.parse('2027-01-31T17:00:00+08:00'), 'Preselection should close at the announced time');
+assert.equal(activityEndsAt(february.find((item) => item.id === 'semester-start-115-2')),
+  Date.parse('2027-02-16T00:00:00+08:00'), 'All-day notices should last through the last day');
+assert.deepEqual(activitiesOnDate('2027-02-15', february).map(({ id }) => id),
+  ['semester-start-115-2', 'course-add-drop-115-2']);
+for (const [date, count] of [
+  ['2027-01-27', 0], ['2027-01-28', 1], ['2027-01-31', 1], ['2027-02-01', 0],
+  ['2027-02-14', 0], ['2027-02-16', 1], ['2027-02-26', 1], ['2027-02-27', 0],
+  ['2027-03-01', 1], ['2027-03-05', 1], ['2027-03-06', 0],
+]) {
+  assert.equal(activitiesOnDate(date, all).length, count, date);
+}
+console.log('AI News facts, preserved survey, formal registration subsidies, calendar filters, overlapping dates and Taipei deadlines — OK');

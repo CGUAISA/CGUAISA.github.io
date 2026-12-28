@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
-import { curricula, type Grade } from '../data/curriculum';
+import { curricula, type Course, type Grade } from '../data/curriculum';
 import { getRoadmapCourses, learningStages, onboardingStages, onboardingSourcesVerifiedOn, type GuideLink } from '../data/freshman';
 import LearningMap from './LearningMap';
 
@@ -52,15 +52,47 @@ function ResourceLink({ link }: { link: GuideLink }) {
   );
 }
 
+function RoadmapCourseList({ courses }: { courses: Course[] }) {
+  return (
+    <ul className="freshman-course-list">
+      {courses.map((course, index) => (
+        <li key={`${course.name}-${course.semester}-${index}`}>
+          <strong>{course.name}</strong>
+          <span>
+            {course.semester === 'upper' ? '上學期' : course.semester === 'lower' ? '下學期' : '未指定學期'}
+            {' · '}{course.credits} 學分
+          </span>
+          {course.group && <small>{course.group}</small>}
+          {course.note && <small>{course.note}</small>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function revealPanel(panel: HTMLDivElement | null) {
+  if (!panel) return;
+  window.requestAnimationFrame(() => {
+    if (!panel.isConnected || !panel.getClientRects().length) return;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  });
+}
+
 export default function FreshmanPage() {
   const [selection, setSelection] = useState(initialSelection);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const guideRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const guideDetailRef = useRef<HTMLDivElement>(null);
   const learningDetailRef = useRef<HTMLDivElement>(null);
   const guideStage = onboardingStages.find((item) => item.id === selection.stage)!;
   const learningStage = learningStages.find((item) => item.grade === selection.grade)!;
   const curriculum = curricula.find((item) => item.admissionYear === selection.year)!;
   const roadmapCourses = getRoadmapCourses(curriculum, selection.grade);
+  const electives = getRoadmapCourses(curriculum, selection.grade, 'elective');
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -83,23 +115,20 @@ export default function FreshmanPage() {
     const nextIndex = nextTabIndex(event, index, onboardingStages.length);
     if (nextIndex === null) return;
     event.preventDefault();
-    setSelection((current) => ({ ...current, stage: onboardingStages[nextIndex].id }));
+    selectGuideStage(onboardingStages[nextIndex].id, false);
     guideRefs.current[nextIndex]?.focus();
+  }
+
+  function selectGuideStage(stage: string, revealDetails: boolean) {
+    setSelection((current) => ({ ...current, stage }));
+    if (!revealDetails || !window.matchMedia('(max-width: 700px)').matches) return;
+    revealPanel(guideDetailRef.current);
   }
 
   function selectLearningGrade(grade: Grade, revealDetails: boolean) {
     setSelection((current) => ({ ...current, grade }));
     if (!revealDetails || !window.matchMedia('(max-width: 760px)').matches) return;
-
-    window.requestAnimationFrame(() => {
-      const detail = learningDetailRef.current;
-      if (!detail) return;
-      detail.focus({ preventScroll: true });
-      detail.scrollIntoView({
-        block: 'start',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
-    });
+    revealPanel(learningDetailRef.current);
   }
 
   return (
@@ -151,7 +180,7 @@ export default function FreshmanPage() {
                   aria-selected={selection.stage === stage.id}
                   aria-controls="freshman-guide-detail"
                   tabIndex={selection.stage === stage.id ? 0 : -1}
-                  onClick={() => setSelection((current) => ({ ...current, stage: stage.id }))}
+                  onClick={() => selectGuideStage(stage.id, true)}
                   onKeyDown={(event) => handleGuideKeyDown(event, index)}
                 >
                   <span className="freshman-stage-dot" aria-hidden="true" />
@@ -162,8 +191,9 @@ export default function FreshmanPage() {
             </div>
 
             <div
+              ref={guideDetailRef}
               id="freshman-guide-detail"
-              className="freshman-stage-detail"
+              className="freshman-stage-detail freshman-guide-detail"
               role="tabpanel"
               aria-labelledby={`freshman-guide-${guideStage.id}`}
               tabIndex={0}
@@ -245,19 +275,14 @@ export default function FreshmanPage() {
                 <section className="freshman-course-section" aria-labelledby="freshman-course-title">
                   <h3 id="freshman-course-title">必修科目節選</h3>
                   {roadmapCourses.length > 0 ? (
-                    <ul className="freshman-course-list">
-                      {roadmapCourses.map((course, index) => (
-                        <li key={`${course.name}-${course.semester}-${index}`}>
-                          <strong>{course.name}</strong>
-                          <span>
-                            {course.semester === 'upper' ? '上學期' : course.semester === 'lower' ? '下學期' : '未指定學期'}
-                            {' · '}{course.kind === 'required' ? '必修' : '選修'}
-                          </span>
-                          {course.note && <small>{course.note}</small>}
-                        </li>
-                      ))}
-                    </ul>
+                    <RoadmapCourseList courses={roadmapCourses} />
                   ) : <p className="freshman-empty">此年級的科目請至完整科目表查看。</p>}
+                  {electives.length > 0 && (
+                    <details className="freshman-electives" key={`${selection.year}-${selection.grade}`}>
+                      <summary>{gradeLabels[selection.grade - 1]}選修科目</summary>
+                      <RoadmapCourseList courses={electives} />
+                    </details>
+                  )}
                   <div className="freshman-course-actions">
                     <a className="freshman-primary-link" href={`/courses/?year=${selection.year}&grade=${selection.grade}`}>
                       查看{gradeLabels[selection.grade - 1]}完整科目表 <ArrowRight size={18} aria-hidden="true" />
@@ -267,7 +292,7 @@ export default function FreshmanPage() {
                       <span className="sr-only">（開啟新分頁）</span>
                     </a>
                   </div>
-                  <p className="freshman-source-note">科目表資料核對：{curriculum.verifiedOn}。此處為節選，完整科目與修課規定請查看原表。</p>
+                  <p className="freshman-source-note">科目表 · {curriculum.revision} · {curriculum.verifiedOn} 核對</p>
                 </section>
               </div>
               <p className="freshman-guide-note">路線圖提供學習方向，並非先修規定或當學期開課表；實際修課以適用科目表與校方公告為準。</p>
